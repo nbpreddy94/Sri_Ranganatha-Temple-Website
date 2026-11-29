@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { HoursBar } from "@/components/HoursBar";
@@ -10,15 +10,18 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { getAnnouncement } from "@/lib/cms";
 import { SITE_URL, fullAddress, primaryTitle, social, temple } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-cormorant",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
+  weight: "400 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
 });
