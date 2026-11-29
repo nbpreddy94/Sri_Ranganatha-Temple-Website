@@ -14,12 +14,12 @@
     // Self-reference used by OpenNext for ISR revalidation.
     { "binding": "WORKER_SELF_REFERENCE", "service": "ranganatha-web" }
   ],
-  "r2_buckets": [
-    // Next.js incremental cache (create: npx wrangler r2 bucket create ranganatha-next-cache)
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ranganatha-next-cache" },
-    // Temple photos & short video clips (create: npx wrangler r2 bucket create ranganatha-media)
-    { "binding": "MEDIA_BUCKET", "bucket_name": "ranganatha-media" }
-  ],
+  // R2 buckets disabled for alpha deploy (no R2 setup required).
+  // Uncomment after creating the buckets (`npx wrangler r2 bucket create ...`):
+  // "r2_buckets": [
+  //   { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ranganatha-next-cache" },
+  //   { "binding": "MEDIA_BUCKET", "bucket_name": "ranganatha-media" }
+  // ],
   // Non-secret runtime config. Secrets go in `wrangler secret put` (see README).
   // NEXT_PUBLIC_* values are inlined at BUILD time, so they must also exist in the build environment.
   "vars": {
