@@ -1,0 +1,60 @@
+name: CI / Deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# NEXT_PUBLIC_* values are inlined at build time, so they are provided from repository *Variables*.
+env:
+  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+  NEXT_PUBLIC_TEMPLE_EIN: ${{ vars.NEXT_PUBLIC_TEMPLE_EIN }}
+  NEXT_PUBLIC_INSTAGRAM_HANDLE: ${{ vars.NEXT_PUBLIC_INSTAGRAM_HANDLE }}
+  NEXT_PUBLIC_PAYPAL_CLIENT_ID: ${{ vars.NEXT_PUBLIC_PAYPAL_CLIENT_ID }}
+  NEXT_PUBLIC_ZELLE_EMAIL: ${{ vars.NEXT_PUBLIC_ZELLE_EMAIL }}
+  NEXT_PUBLIC_ZELLE_PHONE: ${{ vars.NEXT_PUBLIC_ZELLE_PHONE }}
+  NEXT_PUBLIC_ZELLE_QR_URL: ${{ vars.NEXT_PUBLIC_ZELLE_QR_URL }}
+  NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+  NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
+  NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
+  NEXT_PUBLIC_HERO_IMAGE_KEY: ${{ vars.NEXT_PUBLIC_HERO_IMAGE_KEY }}
+  NEXT_PUBLIC_GOOGLE_CALENDAR_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CALENDAR_ID }}
+
+jobs:
+  verify:
+    name: Lint, typecheck, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # Builds with OpenNext, then uploads the Worker + static assets.
+      - run: npx opennextjs-cloudflare build
+      - run: npx opennextjs-cloudflare deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

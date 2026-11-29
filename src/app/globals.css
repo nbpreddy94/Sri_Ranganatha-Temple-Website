@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* "Temple Stone & Brass" design tokens */
+@theme {
+  --color-limestone: #F9F6F0;
+  --color-surface: #FFFFFF;
+  --color-line: #E6DFD3;
+  --color-teak: #2A211C;
+  --color-teak-soft: #6B5D52;
+  --color-kumkum: #9B2226;
+  --color-kumkum-dark: #7E1A1E;
+  --color-brass: #B8860B;
+  --color-brass-soft: #F4EBD3;
+  --color-tulasi: #2D6A4F;
+  --color-tulasi-soft: #E4F0E9;
+
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--color-limestone);
+    color: var(--color-teak);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-brass-soft);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brass;
+  }
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-kumkum text-white hover:bg-kumkum-dark;
+  }
+  .btn-secondary {
+    @apply border border-brass bg-transparent text-teak hover:bg-brass-soft;
+  }
+  .btn-ghost {
+    @apply text-teak hover:bg-brass-soft;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-teak placeholder:text-teak-soft/60 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-teak;
+  }
+  .chip {
+    @apply inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-teak transition-colors hover:border-brass;
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"] {
+    @apply border-brass bg-brass-soft;
+  }
+  /* Subtle architectural stone texture for section backgrounds */
+  .stone-bg {
+    background-image:
+      linear-gradient(to bottom, rgba(184, 134, 11, 0.05), transparent 220px),
+      repeating-linear-gradient(90deg, transparent 0 79px, rgba(230, 223, 211, 0.55) 79px 80px);
+  }
+}
+
+/* lite-youtube sizing */
+lite-youtube {
+  border-radius: 1rem;
+  max-width: 100%;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-card { break-inside: avoid; border-color: #bbb !important; }
+  a[href]::after { content: none !important; }
+}
